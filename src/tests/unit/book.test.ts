@@ -1,6 +1,11 @@
 import { BookProvider } from "@/providers/BooksProvider";
 import { IBookProvider } from "@/providers/IBookProvider";
-import { mockAuthorBook, mockBooks } from "@/tests/fixtures/books.fixture";
+import {
+  mockApiResponse1,
+  mockApiResponse2,
+  mockAuthorBook,
+  mockBooks,
+} from "@/tests/fixtures/books.fixture";
 import axios from "axios";
 
 jest.mock("axios");
@@ -16,8 +21,9 @@ describe("Books Provider", () => {
 
   it("should fetch books without params data correctly", async () => {
     // arrange
+
     mockedAxios.get.mockResolvedValueOnce({
-      data: mockBooks,
+      data: mockApiResponse2,
     });
 
     // act
@@ -33,14 +39,19 @@ describe("Books Provider", () => {
 
   it("should fetch books data with author param correctly", async () => {
     // arrange
+
+    const expectedBooks = mockBooks.filter(
+      (item) => item.author === mockAuthorBook,
+    );
     mockedAxios.get.mockResolvedValueOnce({
-      data: mockBooks.filter((item) => item.author === mockAuthorBook),
+      data: mockApiResponse1,
     });
 
     // act
-    await bookProvider.getBooks({ author: mockAuthorBook });
+    const result = await bookProvider.getBooks({ author: mockAuthorBook });
 
     // assert
+    expect(result).toEqual(expectedBooks);
     expect(mockedAxios.get).toHaveBeenCalledTimes(1);
     expect(mockedAxios.get).toHaveBeenCalledWith(expect.any(String), {
       params: { author: mockAuthorBook },
