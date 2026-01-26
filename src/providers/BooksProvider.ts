@@ -27,12 +27,13 @@ export class BookProvider implements IBookProvider {
         id: item.id.toString(),
         name: item.name,
         author: item.author,
-        unitsSold: item.units_sold,
+        unitsSold: item.unitsSold,
         price: item.price,
       }));
 
       return books;
     } catch (error) {
+      console.log({ errorprov: error });
       let details = "unknown error";
       if (isAxiosError(error)) {
         details = error.response?.data || error.message;
