@@ -38,6 +38,9 @@
       ],
       "@providers/*": [
         "providers/*"
+      ],
+      "@tests/*": [
+        "tests/*"
       ]
     },
     "strict": true,
