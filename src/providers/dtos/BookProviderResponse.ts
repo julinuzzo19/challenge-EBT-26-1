@@ -1,10 +1,10 @@
 import { z } from "zod";
 
 export const BookProviderResponseSchema = z.object({
-  id: z.string(),
+  id: z.number(),
   name: z.string(),
   author: z.string(),
-  unitsSold: z.number(),
+  units_sold: z.number(),
   price: z.number(),
 });
 

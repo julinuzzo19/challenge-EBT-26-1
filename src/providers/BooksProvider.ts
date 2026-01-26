@@ -27,7 +27,7 @@ export class BookProvider implements IBookProvider {
         id: item.id.toString(),
         name: item.name,
         author: item.author,
-        unitsSold: item.unitsSold,
+        unitsSold: item.units_sold,
         price: item.price,
       }));
 
