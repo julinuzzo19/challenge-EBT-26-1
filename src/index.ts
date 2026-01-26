@@ -1,6 +1,9 @@
 import express, { Express } from "express";
 import cors from "cors";
 import { PORT } from "@/config/envs";
+import MetricsRouter from "@/routes/metrics.route";
+
+export const API_PREFIX = "/api/v1";
 
 export default class App {
   public readonly app: Express;
@@ -12,6 +15,8 @@ export default class App {
     this.app.use(cors());
     this.app.use(express.json());
     this.app.use(express.urlencoded({ extended: true }));
+
+    this.app.use(`${API_PREFIX}`, MetricsRouter);
   }
 
   public getServer(): Express {
