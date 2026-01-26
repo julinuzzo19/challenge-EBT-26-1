@@ -1,4 +1,5 @@
 import { PROVIDER_URL } from "@/config/envs";
+import { Book } from "@/models/Book";
 import { BookProviderParams } from "@/providers/dtos/BookProviderParams";
 import {
   BookProviderResponse,
@@ -10,7 +11,7 @@ import axios, { isAxiosError } from "axios";
 import { ZodError } from "zod";
 
 export class BookProvider implements IBookProvider {
-  async getBooks(params: BookProviderParams): Promise<BookProviderResponse[]> {
+  async getBooks(params: BookProviderParams): Promise<Book[]> {
     try {
       const response = await axios.get<BookProviderResponse[]>(PROVIDER_URL, {
         params: params,
@@ -21,7 +22,16 @@ export class BookProvider implements IBookProvider {
         response.data,
       );
 
-      return parsedData;
+      // mappear al modelo Book
+      const books: Book[] = parsedData.map((item) => ({
+        id: item.id.toString(),
+        name: item.name,
+        author: item.author,
+        unitsSold: item.units_sold,
+        price: item.price,
+      }));
+
+      return books;
     } catch (error) {
       let details = "unknown error";
       if (isAxiosError(error)) {
