@@ -33,7 +33,7 @@ export class BookProvider implements IBookProvider {
 
       return books;
     } catch (error) {
-      console.log({ errorprov: error });
+      console.error("BookProvider getBooks error:", error);
       let details = "unknown error";
       if (isAxiosError(error)) {
         details = error.response?.data || error.message;
